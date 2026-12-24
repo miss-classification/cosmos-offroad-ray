@@ -6,7 +6,7 @@
 
 Video generation for physical AI with Ray and NVIDIA Cosmos Transfer 2.5
 
-[**Read the blog**](https://paint-the-trail.pages.dev/) · [Interactive replay](https://paint-the-trail.pages.dev/replay/) · [Getting started](#getting-started) · [RC car study](#rc-car-study-same-drive-9-new-places)
+[**Interactive replay**](https://paint-the-trail.pages.dev/replay/) · [Getting started](#getting-started) · [RC car study](#rc-car-study-same-drive-9-new-places)
 
 <img src="docs/media/hero.gif" width="720" alt="One real 5.8 s drive followed by Cosmos Transfer 2.5 outputs for golden hour, night rain, autumn, blue hour, blizzard and rain">
 
@@ -30,7 +30,7 @@ Video generation for physical AI with Ray and NVIDIA Cosmos Transfer 2.5
 
 The two studies use different models and GPUs, so their timings are not comparable.
 
-> The animations on this page are compressed to fit GitHub's size limits. The [blog](https://paint-the-trail.pages.dev/) and the [replay](https://paint-the-trail.pages.dev/replay/) show the trail results at full resolution.
+> The animations on this page are compressed to fit GitHub's size limits. The [interactive replay](https://paint-the-trail.pages.dev/replay/) shows the trail results at full resolution.
 
 ## Trail study: new weather on demand
 
@@ -82,8 +82,8 @@ light, weather, season and surface.
 | 8 | 398.39 s | 6.98x | 80.27 s |
 
 Denoising (4 steps, distilled edge model) is 79% of each 80 s request, so throughput scales with the number of GPUs.
-All reported results use the Cosmos guardrails (text and video). Full numbers: [the blog](https://paint-the-trail.pages.dev/),
-static report: `results/report/index.html`.
+All reported results use the Cosmos guardrails (text and video). Full numbers:
+[`results/report/index.html`](results/report/index.html).
 
 ## RC car study: same drive, 9 new places
 
