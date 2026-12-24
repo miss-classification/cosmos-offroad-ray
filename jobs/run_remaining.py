@@ -1,4 +1,4 @@
-"""Unattended driver for the remaining GPU phases (started 2026-11-18 while the user was away).
+"""Unattended driver for the remaining GPU phases.
 
 Order: wait for the running pilot -> review pilot (CPU) -> Phase C benchmark 1/2/4/8 ->
 budget check -> Phase D main (full 288 if it fits the 2.5 h GPU-phase limit, else whole clips

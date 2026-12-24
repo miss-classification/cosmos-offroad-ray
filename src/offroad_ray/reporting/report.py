@@ -5,7 +5,7 @@
 Writes results/report/index.html: one HTML file with inline CSS and no scripts, linking to
 results/showcase/web and results/benchmark images by relative path. Everything is read from
 disk (run namespaces, quality tables, judge tables, scaling.json, budget ledger); nothing is
-typed in by hand except the phase notes copied from AGENTS.md, which are labelled as such.
+typed in by hand except the phase notes taken from the run log, which are labelled as such.
 
 Rules kept here: guardrails-ON namespaces only (smoke and anything named serve_demo are never
 shown as results), judge scores are labelled automated and blind (Cosmos-Reason1-7B), cost is
@@ -29,7 +29,7 @@ NODES = 8  # GPU worker nodes held by the cluster during GPU phases
 STAGES_TOP = ["text_guardrail", "generate_img2world", "video_guardrail"]
 STAGES_IN_I2W = ["get_text_embeddings", "preprocessing", "generate_chunk", "postprocessing"]
 
-# Phase notes copied from AGENTS.md (2026-11-18); measured columns come from pool_summary.json.
+# Phase notes taken from the run log (2026-11-18); measured columns come from pool_summary.json.
 PHASES = [
     ("phase_a/main", "A: single actor, 2 generations", "init 106 s (load 56.6 s); generations 97.8 s and 80.5 s; peak 71 GB"),
     ("pilot/main", "B: pilot, 24 requests on 8 actors", "8-way init 143 to 171 s; generations 79 to 101 s"),
@@ -228,7 +228,7 @@ def sec_phases(runs: Path) -> str:
     if not rows:
         return "<h2 id=phases>Phases</h2>" + _missing("pool_summary.json files")
     return ("<h2 id=phases>Phases</h2><p>Measured columns come from each namespace's <code>pool_summary.json</code>; "
-            "the notes column is copied from AGENTS.md. Actor node-hours = wall time x actors (each actor holds one "
+            "the notes column is taken from the run log. Actor node-hours = wall time x actors (each actor holds one "
             "1x A100 node). The guardrails-off smoke namespace is excluded from all results.</p>"
             + table(["Phase", "Namespace", "Actors", "Requests", "OK", "Infra failures", "Actor replacements",
                      "Wall s", "Actor node-h", "Guardrails", "Notes"], rows, {2, 3, 4, 5, 6, 7, 8}))

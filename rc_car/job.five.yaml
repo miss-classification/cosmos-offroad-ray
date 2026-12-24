@@ -1,0 +1,19 @@
+name: rc-cosmos-five-places
+entrypoint: python -u job.py --run five1 --start 330 --frames 185 --gpus 4 --variants hospital:0.6 forest_trail:0.6 parking_garage:0.6 data_center:0.6 construction_site:0.6
+image_uri: anyscale/ray:2.60.1-py313
+working_dir: .
+max_retries: 0
+timeout_s: 7200
+compute_config:
+  cloud: YOUR_CLOUD              # change this
+  head_node:
+    instance_type: 8CPU-32GB
+    resources: {CPU: 0, GPU: 0}
+  worker_nodes:
+    - name: 4xh100-92cpu-960gb
+      instance_type: 92CPU-960GB-4xH100
+      min_nodes: 1
+      max_nodes: 1
+      market_type: ON_DEMAND
+  enable_cross_zone_scaling: true
+  flags: {cloud_resource_strategy: availability}

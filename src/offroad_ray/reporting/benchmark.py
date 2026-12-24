@@ -246,9 +246,9 @@ def budget_status(root: str = "/mnt/cluster_storage/cosmos-offroad") -> dict:
         union += cur[1] - cur[0]
     gpu_wall = sum(p["wall_s"] for p in pools)
     return {
-        "generation_attempts": {"used": attempts_used(root), "limit": 1000000, "note": "raised 500 -> 600 (phase 3); lifted by the user 2026-11-19 ('there is no quota'); still counted"},
+        "generation_attempts": {"used": attempts_used(root), "limit": 1000000, "note": "raised 500 -> 600 (phase 3); later lifted; still counted"},
         "gpu_phase_wall_time_h": {"used": round(union / 3600, 3), "limit": 1000.0, "sum_of_pool_walls_h": round(gpu_wall / 3600, 3),
-                                  "note": "elapsed union of GPU pool intervals; limit raised 2 h -> 2.5 h -> 3.0 h -> 3.5 h -> 4.0 h, then lifted by the user on 2026-11-19 (still counted); "
+                                  "note": "elapsed union of GPU pool intervals; limit raised 2 h -> 2.5 h -> 3.0 h -> 3.5 h -> 4.0 h, then lifted (still counted); "
                                           "env-check and failed smoke inits (about 0.12 h) not included"},
         "source_download_gb": {"used": round(tar_bytes / 1e9, 2), "limit": 100},
         "pools": pools,

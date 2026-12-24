@@ -16,7 +16,7 @@
     "sha256": "ea8a02ff080b42050d7c8887c13ebd87e5e067fb507e2749e69c6265877e96ca",
     "downloaded_at": "2026-11-18T20:43:23Z",
     "seconds": 8.62,
-    "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal",
+    "host": "node-3",
     "skipped": false
    },
    "small_files": {
@@ -36,7 +36,7 @@
    },
    "download_s": 11.66,
    "extract_s": 25.66,
-   "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal"
+   "host": "node-3"
   },
   {
    "run_id": "slag_heap_2023-09-14-12-23-05",
@@ -52,7 +52,7 @@
     "sha256": "b1583cf02d16cd9349a6c58874e9704b65916e04c30c17f31bb0bea062707083",
     "downloaded_at": "2026-11-18T20:43:41Z",
     "seconds": 21.0,
-    "host": "g-157025f92e42e0001.us-central1-c.c.dogfood-clouds.internal",
+    "host": "node-0",
     "skipped": false
    },
    "small_files": {
@@ -72,7 +72,7 @@
    },
    "download_s": 29.65,
    "extract_s": 38.63,
-   "host": "g-157025f92e42e0001.us-central1-c.c.dogfood-clouds.internal"
+   "host": "node-0"
   },
   {
    "run_id": "turnpike_2023-09-12-12-39-19",
@@ -88,7 +88,7 @@
     "sha256": "1b0b89714ce134d2ed3d8b14c145c13abe76927d2cdce49f55db3c85e1592398",
     "downloaded_at": "2026-11-18T20:43:34Z",
     "seconds": 14.37,
-    "host": "g-157025f92e42e0001.us-central1-c.c.dogfood-clouds.internal",
+    "host": "node-0",
     "skipped": false
    },
    "small_files": {
@@ -108,7 +108,7 @@
    },
    "download_s": 23.05,
    "extract_s": 41.23,
-   "host": "g-157025f92e42e0001.us-central1-c.c.dogfood-clouds.internal"
+   "host": "node-0"
   },
   {
    "run_id": "2023-11-02-16-00-43_down_meadows",
@@ -124,7 +124,7 @@
     "sha256": "1febd4265e106d02fe0bbc075f15f570d0e4f056c1889beb37e6e6c2092d08c7",
     "downloaded_at": "2026-11-18T20:43:44Z",
     "seconds": 22.85,
-    "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal",
+    "host": "node-3",
     "skipped": false
    },
    "small_files": {
@@ -144,7 +144,7 @@
    },
    "download_s": 32.45,
    "extract_s": 46.76,
-   "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal"
+   "host": "node-3"
   },
   {
    "run_id": "gupta_warehouse_2023-09-13-19-12-49",
@@ -160,7 +160,7 @@
     "sha256": "d58c24b25cb8dce6ae897bb4565ef449505a14908b574309be7899a2dda82567",
     "downloaded_at": "2026-11-18T20:43:23Z",
     "seconds": 8.45,
-    "host": "g-157025f92e42e0001.us-central1-c.c.dogfood-clouds.internal",
+    "host": "node-0",
     "skipped": false
    },
    "small_files": {
@@ -180,7 +180,7 @@
    },
    "download_s": 12.28,
    "extract_s": 29.48,
-   "host": "g-157025f92e42e0001.us-central1-c.c.dogfood-clouds.internal"
+   "host": "node-0"
   },
   {
    "run_id": "sam_loop_2023-09-27-13-04-54",
@@ -196,7 +196,7 @@
     "sha256": "46f7fdae51773bc41ca00695f67e44151ea1929cef92de8476e0657f63e7bec2",
     "downloaded_at": "2026-11-18T20:43:35Z",
     "seconds": 15.47,
-    "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal",
+    "host": "node-3",
     "skipped": false
    },
    "small_files": {
@@ -216,7 +216,7 @@
    },
    "download_s": 23.3,
    "extract_s": 32.2,
-   "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal"
+   "host": "node-3"
   },
   {
    "run_id": "turnpike_flat_2023-09-12-13-08-55",
@@ -232,7 +232,7 @@
     "sha256": "16ec31ac935b3d7fafeece9098d559a84b02bbd28c0d64ce5fde8828d4ce1844",
     "downloaded_at": "2026-11-18T20:43:22Z",
     "seconds": 6.82,
-    "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal",
+    "host": "node-3",
     "skipped": false
    },
    "small_files": {
@@ -252,7 +252,7 @@
    },
    "download_s": 10.57,
    "extract_s": 29.01,
-   "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal"
+   "host": "node-3"
   },
   {
    "run_id": "2023-11-14-14-26-22_gupta",
@@ -268,7 +268,7 @@
     "sha256": "db070f83e59ba881c2ef1102b7f6cba276d264ce88a0cc4ab1eb436b5f22b920",
     "downloaded_at": "2026-11-18T20:43:37Z",
     "seconds": 17.38,
-    "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal",
+    "host": "node-3",
     "skipped": false
    },
    "small_files": {
@@ -288,7 +288,7 @@
    },
    "download_s": 25.8,
    "extract_s": 40.83,
-   "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal"
+   "host": "node-3"
   },
   {
    "run_id": "figure_8_morning_slow_2023-09-12-11-06-32",
@@ -304,7 +304,7 @@
     "sha256": "0213f822ad2bed0d91b3da992e68c3a10a1cb07a0e64c238a25eedb154cf9fe4",
     "downloaded_at": "2026-11-18T20:43:39Z",
     "seconds": 19.58,
-    "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal",
+    "host": "node-3",
     "skipped": false
    },
    "small_files": {
@@ -324,7 +324,7 @@
    },
    "download_s": 27.82,
    "extract_s": 42.08,
-   "host": "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal"
+   "host": "node-3"
   }
  ]
 }

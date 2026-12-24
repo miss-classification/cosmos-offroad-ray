@@ -1,5 +1,5 @@
 """Phase 3 (user approved 2026-11-18 about 16:30): 10 new conditions (configs/conditions_v3.yaml) on the
-9 showcase scenes, seed 101, with the realism setting chosen in phase 2. Limits raised by the user to
+9 showcase scenes, seed 101, with the realism setting chosen in phase 2. Limits raised to
 3.5 h GPU-phase wall time and 600 generation attempts. Submitted as Ray Jobs on the existing
 workspace cluster (no new cloud resources): two generation jobs of 5 conditions each, then one
 blind VLM judge job. Waits for jobs/run_phase2.py first.
@@ -24,7 +24,7 @@ RAY = "/home/ray/anaconda3/bin/ray"
 ROOT = Path("/mnt/cluster_storage/cosmos-offroad")
 LOGS = ROOT / "logs"
 STATE = LOGS / "run_phase3_state.json"
-LIMIT_H = 4.0  # raised 3.5 -> 4.0 by the user (2026-11-18 16:40)
+LIMIT_H = 4.0  # raised 3.5 -> 4.0
 UNCOUNTED_H = 0.12
 BATCHES = {
     "v3a": ["dust_brownout", "golden_hour_glare", "blizzard_whiteout", "wildfire_smoke", "night_rain"],
