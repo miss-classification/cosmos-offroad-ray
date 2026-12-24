@@ -1,4 +1,4 @@
-# RC car study: one office drive, nine places
+# RC car study: new places from an office drive
 
 Generates the same drive in nine places with Cosmos Transfer 2.5 and depth control. The source video is not included:
 use your own recording from a low, forward-facing camera.

@@ -2,11 +2,11 @@
 
 # Every Season on Every Trail
 
-**Record one real drive. Generate the conditions and places around it.**
+**Generate new conditions and places from real drives.**
 
 Video generation for physical AI with Ray and NVIDIA Cosmos Transfer 2.5
 
-[**Read the blog**](https://paint-the-trail.pages.dev/) · [Interactive replay](https://paint-the-trail.pages.dev/replay/) · [Getting started](#getting-started) · [RC car study](#rc-car-study-one-office-drive-nine-places)
+[**Read the blog**](https://paint-the-trail.pages.dev/) · [Interactive replay](https://paint-the-trail.pages.dev/replay/) · [Getting started](#getting-started) · [RC car study](#rc-car-study-new-places-from-an-office-drive)
 
 <img src="docs/media/hero.gif" width="720" alt="One real 5.8 s drive followed by Cosmos Transfer 2.5 outputs for golden hour, night rain, autumn, blue hour, blizzard and rain">
 
@@ -16,7 +16,7 @@ Video generation for physical AI with Ray and NVIDIA Cosmos Transfer 2.5
 |:---:|:---:|:---:|:---:|
 | clips succeeded on the first attempt | full run on 8 A100s | generation speedup, 8 GPUs vs 1 | 8 drives in the live Ray Serve app |
 
-## Two studies
+## Studies at a glance
 
 | | Trail study | RC car study |
 |---|---|---|
@@ -85,7 +85,7 @@ Denoising (4 steps, distilled edge model) is 79% of each 80 s request, so throug
 All reported results use the Cosmos guardrails (text and video). Full numbers: [`docs/blog/blog.md`](docs/blog/blog.md),
 static report: `results/report/index.html`.
 
-## RC car study: one office drive, nine places
+## RC car study: new places from an office drive
 
 The Anyscale Robotics Lab converted a Traxxas Sledge, a 1/8-scale RC car, into a research platform. This study takes a
 6.2-second segment of a drive through the office and generates the same drive in nine new places.
@@ -192,7 +192,7 @@ docs/          blog, media
 
 ## Acknowledgments
 
-Alicia Chua, Alexandr Plashchinsky, Nickhil Gupta, Abhishek Sriram, Abhishek Monangi, Omar Shorbaji.
+Alicia Chua, Alexandr Plashchinsky, Nickhil Gupta, Abhishek Sriram, Abhishek Monangi, Pawarit Laosunthara, Omar Shorbaji.
 
 Trail footage: [TartanDrive 2.0](https://theairlab.org/TartanDrive2), AirLab, Carnegie Mellon University, CC BY 4.0.
 RC car footage: Anyscale Robotics Lab.
