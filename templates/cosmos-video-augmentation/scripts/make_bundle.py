@@ -10,7 +10,7 @@ show without GPUs:
 Only guardrails-on runs are included. Host names, IP addresses, GPU IDs and absolute
 paths are removed from every record.
 
-  python scripts/make_bundle.py --runs /path/to/runs --media docs/blog/replay --results results --out /path/to/bundle
+  python scripts/make_bundle.py --runs /path/to/runs --media /path/to/replay --results results --out /path/to/bundle
 """
 from __future__ import annotations
 

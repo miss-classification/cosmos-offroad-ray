@@ -82,7 +82,7 @@ light, weather, season and surface.
 | 8 | 398.39 s | 6.98x | 80.27 s |
 
 Denoising (4 steps, distilled edge model) is 79% of each 80 s request, so throughput scales with the number of GPUs.
-All reported results use the Cosmos guardrails (text and video). Full numbers: [`docs/blog/blog.md`](docs/blog/blog.md),
+All reported results use the Cosmos guardrails (text and video). Full numbers: [the blog](https://paint-the-trail.pages.dev/),
 static report: `results/report/index.html`.
 
 ## RC car study: same drive, 9 new places
@@ -186,7 +186,7 @@ src/offroad_ray/
   reporting/   benchmark charts, montages, HTML report
   serve/       Ray Serve app + UI
 templates/     Anyscale template version (notebooks, Serve app, CPU replay)
-docs/          blog, media
+docs/          README media
 ```
 
 ## Ongoing work
