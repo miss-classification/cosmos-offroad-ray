@@ -2,11 +2,11 @@
 
 # Every Season on Every Trail
 
-**Generate new conditions and places from real drives.**
+**Real drives. New weather. New places.**
 
 Video generation for physical AI with Ray and NVIDIA Cosmos Transfer 2.5
 
-[**Read the blog**](https://paint-the-trail.pages.dev/) · [Interactive replay](https://paint-the-trail.pages.dev/replay/) · [Getting started](#getting-started) · [RC car study](#rc-car-study-new-places-from-an-office-drive)
+[**Read the blog**](https://paint-the-trail.pages.dev/) · [Interactive replay](https://paint-the-trail.pages.dev/replay/) · [Getting started](#getting-started) · [RC car study](#rc-car-study-same-drive-9-new-places)
 
 <img src="docs/media/hero.gif" width="720" alt="One real 5.8 s drive followed by Cosmos Transfer 2.5 outputs for golden hour, night rain, autumn, blue hour, blizzard and rain">
 
@@ -16,7 +16,7 @@ Video generation for physical AI with Ray and NVIDIA Cosmos Transfer 2.5
 |:---:|:---:|:---:|:---:|
 | clips succeeded on the first attempt | full run on 8 A100s | generation speedup, 8 GPUs vs 1 | 8 drives in the live Ray Serve app |
 
-## Studies at a glance
+## Keep the drive, change the world
 
 | | Trail study | RC car study |
 |---|---|---|
@@ -32,7 +32,7 @@ The two studies use different models and GPUs, so their timings are not comparab
 
 > The animations on this page are compressed to fit GitHub's size limits. The [blog](https://paint-the-trail.pages.dev/) and the [replay](https://paint-the-trail.pages.dev/replay/) show the trail results at full resolution.
 
-## Trail study
+## Trail study: new weather on demand
 
 Off-road perception models need night rain, snow and smoke, and those conditions are scarce in recorded data.
 This pipeline takes real clips from [TartanDrive 2.0](https://theairlab.org/TartanDrive2) (CMU AirLab, CC BY 4.0),
@@ -55,7 +55,7 @@ light, weather, season and surface.
   <br><sub>The same night rain prompt on nine drives. Headlight falloff and wet ground follow each trail's layout.</sub>
 </p>
 
-### Architecture
+### Ray: the engine behind every frame
 
 <p align="center"><img src="docs/media/architecture.svg" width="100%" alt="Architecture: Ray Data clip preparation, clip catalog, ray.wait scheduler, eight persistent CosmosActor GPU workers, validated outputs and Ray Data scoring; Ray Serve PaintAPI and multiplexed Painter replicas reuse the same actor class"></p>
 
@@ -72,7 +72,7 @@ light, weather, season and surface.
   <br><sub>Interactive Ray Serve application: a drive and condition are selected, then 8 drives are generated in parallel on 8 GPUs (playback accelerated).</sub>
 </p>
 
-### Scaling results
+### 288 new clips in under an hour
 
 | Actors (1x A100 each) | Wall time | Generation speedup | Median per request |
 |---:|---:|---:|---:|
@@ -85,14 +85,19 @@ Denoising (4 steps, distilled edge model) is 79% of each 80 s request, so throug
 All reported results use the Cosmos guardrails (text and video). Full numbers: [`docs/blog/blog.md`](docs/blog/blog.md),
 static report: `results/report/index.html`.
 
-## RC car study: new places from an office drive
+## RC car study: same drive, 9 new places
 
 The Anyscale Robotics Lab converted a Traxxas Sledge, a 1/8-scale RC car, into a research platform. This study takes a
 6.2-second segment of a drive through the office and generates the same drive in nine new places.
 
 <p align="center">
+  <img src="docs/media/rc_original_and_depth.gif" width="840" alt="The original office drive on the left and its depth map on the right">
+  <br><sub>Input: the original office drive, and the depth map that guides every generated video.</sub>
+</p>
+
+<p align="center">
   <img src="docs/media/rc_nine_places.gif" width="840" alt="The same drive as a warehouse, supermarket, factory, hospital, data center, construction site, parking garage, greenhouse and forest trail">
-  <br><sub>One drive, nine generated places, in sync. All nine share the same depth map, model settings and random seed.</sub>
+  <br><sub>Output: 9 generated places, in sync with the original. All nine share the same depth map, model settings and random seed.</sub>
 </p>
 
 1. **Prepare.** Convert the recording to 1280x720 at 15 fps.

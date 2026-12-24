@@ -9,14 +9,14 @@
  },
  "cache_hits": 27,
  "hosts": {
-  "g-59ca10901aefb0001.us-central1-c.c.dogfood-clouds.internal": 5,
-  "g-b74828448faea0001.us-central1-a.c.dogfood-clouds.internal": 4,
-  "g-2455dd4517c900001.us-central1-a.c.dogfood-clouds.internal": 4,
-  "g-bc46201fd5eb70001.us-central1-a.c.dogfood-clouds.internal": 4,
-  "g-f5bb07a0874e80001.us-central1-c.c.dogfood-clouds.internal": 3,
-  "g-157025f92e42e0001.us-central1-c.c.dogfood-clouds.internal": 3,
-  "g-837868d4c5f1e0001.us-central1-c.c.dogfood-clouds.internal": 2,
-  "g-80739b33a9ab20001.us-central1-c.c.dogfood-clouds.internal": 2
+  "node-2": 5,
+  "node-5": 4,
+  "node-1": 4,
+  "node-6": 4,
+  "node-7": 3,
+  "node-0": 3,
+  "node-4": 2,
+  "node-3": 2
  },
  "prep_seconds_sum": 12.366999999999999
 }

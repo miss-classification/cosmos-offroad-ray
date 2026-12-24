@@ -26,7 +26,7 @@ ROOT = Path("/mnt/cluster_storage/cosmos-offroad")
 RUNS = ROOT / "runs"
 LOGS = ROOT / "logs"
 STATE = LOGS / "run_phase2_state.json"
-LIMIT_H = 4.0  # raised 3.0 -> 3.5 -> 4.0 by the user (2026-11-18 16:40)
+LIMIT_H = 4.0  # raised 3.0 -> 3.5 -> 4.0
 UNCOUNTED_H = 0.12
 state: dict = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "steps": []}
 
