@@ -115,6 +115,17 @@ The Anyscale Robotics Lab converted a Traxxas Sledge, a 1/8-scale RC car, into a
 
 These are early results from one drive, judged from still frames, with no formal human review yet. Commands and settings: [`rc_car/README.md`](rc_car/README.md).
 
+### Depth control on H100: about 3x faster than A100
+
+| GPU | Clips measured | Time per 93-frame clip | Relative speed |
+|---|---|---|---|
+| NVIDIA A100 80 GB | 1 | 868 s | 1.0x |
+| NVIDIA H100 80 GB | 28 | 292 s (median) | About 3x |
+
+Both use the depth model with 35 steps at 720p on one GPU. The H100 clips ranged from 289 to 322 s. Treat the ratio as indicative: the A100 figure
+comes from a single clip of a different video, and that run also computed its depth map.
+Not measured yet: the distilled edge model on H100, multi-GPU scaling on H100, and any B200 performance.
+
 <details>
 <summary><b>RC car hardware and wiring</b></summary>
 <br>
@@ -135,7 +146,7 @@ These are early results from one drive, judged from still frames, with no formal
 These steps run the trail study. For the RC car study, see [`rc_car/README.md`](rc_car/README.md). To explore without GPUs, open the
 [interactive replay](https://paint-the-trail.pages.dev/replay/) or the [Anyscale template](templates/cosmos-video-augmentation).
 
-**Requirements:** a Ray 2.60 cluster with NVIDIA GPUs (80 GB class: A100, H100, B200), shared storage at
+**Requirements:** a Ray 2.60 cluster with NVIDIA GPUs with 80 GB of memory (tested on A100 for the trail study and H100 for the RC car study), shared storage at
 `/mnt/cluster_storage`, a Hugging Face account with access to `nvidia/Cosmos-Transfer2.5-2B` and `nvidia/Cosmos-Guardrail1`.
 
 ```bash
