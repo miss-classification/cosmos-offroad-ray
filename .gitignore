@@ -33,3 +33,6 @@ token
 
 # Local outputs
 outputs/
+
+# Template README media (small copies of docs/media)
+!templates/cosmos-video-augmentation/docs/images/*.gif
