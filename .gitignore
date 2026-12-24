@@ -30,3 +30,6 @@ token
 
 # README media (small, compressed; allowed)
 !docs/media/*.gif
+
+# Local outputs
+outputs/

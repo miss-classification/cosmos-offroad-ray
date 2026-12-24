@@ -2,16 +2,11 @@
 
 # Every Season on Every Trail
 
-**Off-road video augmentation with Ray and NVIDIA Cosmos Transfer 2.5**
+**Record one real drive. Generate the conditions and places around it.**
 
-Real ATV footage, re-rendered as golden hour, night rain, autumn, blizzard and more.<br>
-The trail, the vehicle motion and the camera path stay those of the original recording. 
+Video generation for physical AI with Ray and NVIDIA Cosmos Transfer 2.5
 
-[Interactive replay](https://paint-the-trail.pages.dev/replay/) · [Blog preview](https://paint-the-trail.pages.dev/) · [Getting started](#getting-started)
-
-### Note
-The animations in this README are compressed and downscaled to meet GitHub's image size limits, so they look softer than the actual outputs. For full-resolution results, open the replay or the blog preview.
-
+[**Read the blog**](https://paint-the-trail.pages.dev/) · [Interactive replay](https://paint-the-trail.pages.dev/replay/) · [Getting started](#getting-started) · [RC car study](#rc-car-study-one-office-drive-nine-places)
 
 <img src="docs/media/hero.gif" width="720" alt="One real 5.8 s drive followed by Cosmos Transfer 2.5 outputs for golden hour, night rain, autumn, blue hour, blizzard and rain">
 
@@ -21,7 +16,23 @@ The animations in this README are compressed and downscaled to meet GitHub's ima
 |:---:|:---:|:---:|:---:|
 | clips succeeded on the first attempt | full run on 8 A100s | generation speedup, 8 GPUs vs 1 | 8 drives in the live Ray Serve app |
 
-## Overview
+## Two studies
+
+| | Trail study | RC car study |
+|---|---|---|
+| **Goal** | New weather, light and season | A new place |
+| **Source video** | ATV footage from the public TartanDrive 2.0 dataset | One office drive, Anyscale Robotics Lab |
+| **Control signal** | Edge map of every frame | Depth map of every frame |
+| **Model** | Cosmos Transfer 2.5, distilled edge, 4 steps | Cosmos Transfer 2.5, depth, 35 steps |
+| **Hardware** | 8 nodes with 1 A100 each | 1 node with 4 H100s |
+| **Time per clip** | 80 s for 93 frames | About 5 min for 93 frames |
+| **Code** | [`src/offroad_ray/`](src/offroad_ray), [`jobs/`](jobs), [`configs/`](configs) | [`rc_car/`](rc_car) |
+
+The two studies use different models and GPUs, so their timings are not comparable.
+
+> The animations on this page are compressed to fit GitHub's size limits. The [blog](https://paint-the-trail.pages.dev/) and the [replay](https://paint-the-trail.pages.dev/replay/) show the trail results at full resolution.
+
+## Trail study
 
 Off-road perception models need night rain, snow and smoke, and those conditions are scarce in recorded data.
 This pipeline takes real clips from [TartanDrive 2.0](https://theairlab.org/TartanDrive2) (CMU AirLab, CC BY 4.0),
@@ -44,7 +55,7 @@ light, weather, season and surface.
   <br><sub>The same night rain prompt on nine drives. Headlight falloff and wet ground follow each trail's layout.</sub>
 </p>
 
-## Architecture
+### Architecture
 
 <p align="center"><img src="docs/media/architecture.svg" width="100%" alt="Architecture: Ray Data clip preparation, clip catalog, ray.wait scheduler, eight persistent CosmosActor GPU workers, validated outputs and Ray Data scoring; Ray Serve PaintAPI and multiplexed Painter replicas reuse the same actor class"></p>
 
@@ -61,7 +72,7 @@ light, weather, season and surface.
   <br><sub>Interactive Ray Serve application: a drive and condition are selected, then 8 drives are generated in parallel on 8 GPUs (playback accelerated).</sub>
 </p>
 
-## Results
+### Scaling results
 
 | Actors (1x A100 each) | Wall time | Generation speedup | Median per request |
 |---:|---:|---:|---:|
@@ -74,7 +85,50 @@ Denoising (4 steps, distilled edge model) is 79% of each 80 s request, so throug
 All reported results use the Cosmos guardrails (text and video). Full numbers: [`docs/blog/blog.md`](docs/blog/blog.md),
 static report: `results/report/index.html`.
 
+## RC car study: one office drive, nine places
+
+The Anyscale Robotics Lab converted a Traxxas Sledge, a 1/8-scale RC car, into a research platform. This study takes a
+6.2-second segment of a drive through the office and generates the same drive in nine new places.
+
+<p align="center">
+  <img src="docs/media/rc_nine_places.gif" width="840" alt="The same drive as a warehouse, supermarket, factory, hospital, data center, construction site, parking garage, greenhouse and forest trail">
+  <br><sub>One drive, nine generated places, in sync. All nine share the same depth map, model settings and random seed.</sub>
+</p>
+
+1. **Prepare.** Convert the recording to 1280x720 at 15 fps.
+2. **Estimate depth.** Video Depth Anything computes one depth map per frame from the color video.
+3. **Describe each place.** Each prompt gives the shapes in the office a new identity: a desk becomes a medical cart, open booths become patient bays.
+4. **Generate in parallel.** One Ray worker per GPU loads the model once, then takes places from a shared queue.
+
+**Control strength** sets the influence of the depth map. We compared three values across all nine places:
+
+| Strength | Result |
+|---|---|
+| 0.4 | Most realistic, but the video no longer follows the recorded drive |
+| **0.6 (selected)** | Clearly the new place, and close to the recorded drive |
+| 0.8 | Office furniture begins to reappear |
+
+These are early results from one drive, judged from still frames, with no formal human review yet. Commands and settings: [`rc_car/README.md`](rc_car/README.md).
+
+<details>
+<summary><b>RC car hardware and wiring</b></summary>
+<br>
+
+| Part | Component |
+|---|---|
+| Compute | NVIDIA Jetson AGX Thor |
+| Cameras | 3 Intel RealSense D435i |
+| Control | Arduino UNO R4 for throttle, steering, watchdog and encoder input |
+| Wheel encoder | 8 magnets and 2 Hall-effect sensors in a rear wheel |
+| Power | 250 W power bank for compute, 2 x 3S LiPo in series for propulsion |
+
+<img src="docs/media/rc_car_wiring.png" width="840" alt="Power and signal wiring of the RC car">
+</details>
+
 ## Getting started
+
+These steps run the trail study. For the RC car study, see [`rc_car/README.md`](rc_car/README.md). To explore without GPUs, open the
+[interactive replay](https://paint-the-trail.pages.dev/replay/) or the [Anyscale template](templates/cosmos-video-augmentation).
 
 **Requirements:** a Ray 2.60 cluster with NVIDIA GPUs (80 GB class: A100, H100, B200), shared storage at
 `/mnt/cluster_storage`, a Hugging Face account with access to `nvidia/Cosmos-Transfer2.5-2B` and `nvidia/Cosmos-Guardrail1`.
@@ -118,6 +172,7 @@ For a guided version with notebooks and a GPU-free replay, see [`templates/cosmo
 ```
 configs/       run configs and condition prompt sets
 environments/  Dockerfile, Cosmos 2.5 / Cosmos 3 env builders
+rc_car/        RC car study: Anyscale Job, depth, prompts, video assembly
 jobs/          drivers: checkpoint staging, depth probe, latency profile, Serve launcher, bundling
 src/offroad_ray/
   dataset/     download, clip planning, manifest
@@ -126,19 +181,21 @@ src/offroad_ray/
   reporting/   benchmark charts, montages, HTML report
   serve/       Ray Serve app + UI
 templates/     Anyscale template version (notebooks, Serve app, CPU replay)
-docs/          blog draft, media
+docs/          blog, media
 ```
 
 ## Ongoing work
 
-- **Depth control vs edge control** on B200s: the non-distilled depth model (35 steps) took 868 s per clip on an A100
-  against 80 s for distilled edge.
+- **Depth control vs edge control** on the same clips. The RC car study uses depth on a different video, so it does not answer this yet.
+- **Longer RC car videos.** In 12-second tests, objects in some places changed shape after the first 93 frames.
 - **Cosmos 3** transfer comparison on the same clips, prompts and seeds.
 
 ## Acknowledgments
 
 Alicia Chua, Alexandr Plashchinsky, Nickhil Gupta, Abhishek Sriram, Abhishek Monangi, Omar Shorbaji.
 
-Source footage: [TartanDrive 2.0](https://theairlab.org/TartanDrive2), AirLab, Carnegie Mellon University, CC BY 4.0.
+Trail footage: [TartanDrive 2.0](https://theairlab.org/TartanDrive2), AirLab, Carnegie Mellon University, CC BY 4.0.
+RC car footage: Anyscale Robotics Lab.
 Models: [NVIDIA Cosmos Transfer 2.5](https://github.com/nvidia-cosmos/cosmos-transfer2.5), Cosmos-Guardrail1,
-Cosmos-Reason1-7B, Qwen3Guard. Code: Apache-2.0.
+Cosmos-Reason1-7B, Qwen3Guard,
+Video Depth Anything. Code: Apache-2.0.
